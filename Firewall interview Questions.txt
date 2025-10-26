@@ -1,0 +1,43 @@
+1. What is a Firewall?
+
+	A firewall is a network security system (hardware, software, or both) that monitors, controls, and filters incoming and outgoing network traffic based on predefined security rules. It acts as a barrier between a trusted internal network and untrusted external networks (like the internet), blocking unauthorized access while allowing legitimate traffic. Firewalls can operate at the network level (e.g., routers) or host level (e.g., on individual devices).
+
+2. Difference Between Stateful and Stateless Firewalls?
+
+	Stateless Firewall: Inspects each packet individually based on static rules (e.g., source/destination IP, port, protocol) without considering the context of the connection. It's faster and simpler but less secure, as it can't detect complex attacks like session hijacking. Example: Basic packet filters.
+	Stateful Firewall: Tracks the state of active connections (e.g., whether a packet is part of an established session) and applies rules dynamically. It's more secure and intelligent, capable of handling protocols like TCP that require state awareness, but it uses more resources. Most modern firewalls are stateful.
+
+3. What Are Inbound and Outbound Rules?
+
+	Inbound Rules: Define how the firewall handles traffic entering the network or device from external sources. For example, allowing inbound HTTP (port 80) traffic to a web server while blocking Telnet (port 23).
+	Outbound Rules: Control traffic leaving the network or device to external destinations. For instance, restricting outbound connections to prevent malware from exfiltrating data, or allowing specific apps to access the internet. Inbound rules focus on protection from outside threats; outbound rules prevent internal leaks.
+
+4. How Does UFW Simplify Firewall Management?
+
+	UFW (Uncomplicated Firewall) is a frontend for the more complex iptables/netfilter system in Linux. It simplifies management by providing easy-to-use command-line commands (e.g., sudo ufw allow 22 to open SSH) instead of writing raw iptables rules. It abstracts technical details, includes default profiles for common services, and supports quick enable/disable/reload. This makes it accessible for beginners while still offering advanced options, reducing errors compared to manual iptables configuration.
+
+5. Why Block Port 23 (Telnet)?
+
+Port 23 is used by the Telnet protocol for remote terminal access. It's insecure because it transmits data (including passwords) in plain text, making it vulnerable to eavesdropping, man-in-the-middle attacks, and credential theft. Blocking it prevents unauthorized remote logins and encourages secure alternatives like SSH (port 22), which encrypts traffic. Many systems disable Telnet by default due to these risks.
+
+6. What Are Common Firewall Mistakes?
+
+Leaving the firewall disabled: Forgetting to enable it after configuration, leaving the system exposed.
+Overly permissive rules: Allowing too much traffic (e.g., opening all ports) or not restricting by IP/source.
+Neglecting updates: Not regularly reviewing and updating rules as services change.
+Misconfiguring NAT or port forwarding: Exposing internal services unintentionally.
+Ignoring logging: Not monitoring logs for anomalies, leading to undetected breaches.
+Testing inadequately: Not verifying rules with tools like nmap or netcat, causing false security assumptions.
+Rule order issues: Placing allow rules before denies, which can bypass restrictions.
+
+7. How Does a Firewall Improve Network Security?
+
+Firewalls enhance security by enforcing access controls, reducing the attack surface. They block malicious traffic (e.g., DDoS attempts, unauthorized scans), prevent data exfiltration, and isolate network segments. By filtering based on rules, they protect against exploits like buffer overflows or SQL injections. In multi-layered defenses, firewalls complement antivirus, encryption, and intrusion detection, ensuring only trusted traffic flows, which minimizes risks from external threats and internal misuse.
+
+8. What is NAT in Firewalls?
+
+NAT (Network Address Translation) in firewalls translates IP addresses between private (internal) and public (external) networks. It allows multiple devices on a private network to share a single public IP address for internet access, hiding internal IPs for security. Types include:
+
+Static NAT: One-to-one mapping for servers needing public exposure.
+Dynamic NAT: Pools public IPs for outgoing traffic.
+PAT (Port Address Translation): Uses ports to multiplex multiple internal connections through one public IP (common in home routers). NAT improves security by obscuring internal topology but can complicate direct access if not configured properly.
